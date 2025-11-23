@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car World</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f5f7fa;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        h1 {
+            color: #0d6efd;
+            margin-top: 20px;
+            font-size: 40px;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 30px;
+            margin-top: 40px;
+            padding: 20px;
+        }
+        .card {
+            width: 320px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .card h2 {
+            font-size: 22px;
+            color: #0d6efd;
+        }
+        .input-group {
+            text-align: left;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            font-size: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+        button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-store { background: #1e7e34; color: white; }
+        .btn-retrieve { border: 2px solid #0d6efd; color: #0d6efd; background: white; }
+        .btn-delete { border: 2px solid #dc3545; color: #dc3545; background: white; }
+        .clear-btn {
+            background: #212529;
+            color: white;
+            padding: 15px;
+            width: 60%;
+            margin: 40px auto;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Car World</h1>
+
+    <div class="container">
+
+        <!-- Store -->
+        <div class="card">
+            <h2>Enter Details</h2>
+
+            <div class="input-group">
+                <label>Car Brand</label>
+                <input id="brandstore" type="text" placeholder="Car Brand">
+            </div>
+
+            <div class="input-group">
+                <label>Price</label>
+                <input id="pricestore" type="text" placeholder="Price">
+            </div>
+
+            <div class="input-group">
+                <label>Key</label>
+                <input id="keystore" type="text" placeholder="Key">
+            </div>
+
+            <button onclick="storeItem()" class="btn-store">Store Records</button>
+        </div>
+
+        <!-- Retrieve -->
+        <div class="card">
+            <h2>Enter Key to Retrieve Item</h2>
+
+            <div class="input-group">
+                <label>Key</label>
+                <input id="searchid" type="text" placeholder="Key">
+            </div>
+
+            <button onclick="retrieveItem()" class="btn-retrieve">Retrieve Records</button>
+        </div>
+
+        <!-- Delete -->
+        <div class="card">
+            <h2>Enter Key to Delete Item</h2>
+
+            <div class="input-group">
+                <label>Key</label>
+                <input id="deleteid" type="text" placeholder="Key">
+            </div>
+
+            <button onclick="deleteItem()" class="btn-delete">Remove Records</button>
+        </div>
+    </div>
+
+    <!-- Clear All -->
+    <button onclick="clearAll()" class="clear-btn">Clear All Records</button>
+
+
+<script>
+
+    /* STORE */
+    function storeItem() {
+        const data = {
+            carbrand: brandstore.value,
+            price: pricestore.value,
+            key: keystore.value
+        };
+
+        if (data.carbrand === "" || data.price === "" || data.key === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        sessionStorage.setItem(data.key, JSON.stringify(data));
+        alert("Record stored successfully!");
+    }
+
+    /* RETRIEVE */
+    function retrieveItem() {
+        const key = document.getElementById("searchid").value;
+        const saved = JSON.parse(sessionStorage.getItem(key));
+
+        if (saved) {
+            alert(`
+Car Brand: ${saved.carbrand}
+Price: ${saved.price}
+Key: ${saved.key}
+            `);
+        } else {
+            alert("No record found!");
+        }
+    }
+
+    /* DELETE */
+    function deleteItem() {
+        const key = document.getElementById("deleteid").value;
+
+        if (sessionStorage.getItem(key)) {
+            sessionStorage.removeItem(key);
+            alert("Record deleted successfully!");
+        } else {
+            alert("No record found to delete.");
+        }
+    }
+
+    /* CLEAR ALL */
+    function clearAll() {
+        sessionStorage.clear();
+        alert("All records cleared!");
+    }
+
+</script>
+
+</body>
+</html>
